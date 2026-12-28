@@ -1,5 +1,6 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
 import mongoose from 'mongoose';
+import multer from 'multer';
 import { ZodError } from 'zod';
 import { AppError } from '../utils/AppError.js';
 
@@ -15,6 +16,11 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof AppError) return void send(error.status, error.code, error.message);
   if (error instanceof ZodError) return void send(400, 'VALIDATION_ERROR', error.issues[0].message);
   if (error?.type === 'entity.parse.failed') return void send(400, 'BAD_JSON', 'Request body is not valid JSON');
+  if (error instanceof multer.MulterError) {
+    return void (error.code === 'LIMIT_FILE_SIZE'
+      ? send(413, 'FILE_TOO_LARGE', 'The file is too large. The limit is 5 MB')
+      : send(400, 'UPLOAD_ERROR', 'Upload one file at a time'));
+  }
   // MongoDB duplicate key: two people registering the same email at once.
   if (error?.code === 11000) return void send(409, 'EMAIL_TAKEN', 'An account with this email already exists');
 

@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { authRouter } from './routes/auth.js';
+import { documentRouter } from './routes/documents.js';
 
 export const app = express();
 
@@ -15,6 +16,7 @@ app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 app.use(authRouter);
+app.use(documentRouter);
 
 // These two must stay last.
 app.use(notFound);
