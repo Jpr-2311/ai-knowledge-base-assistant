@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 import { api } from '../api/client';
+import { AskPanel } from './AskPanel';
 
 type Doc = {
   _id: string;
@@ -26,6 +27,7 @@ export function Documents() {
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState<{ name: string; text: string } | null>(null);
+  const [asking, setAsking] = useState<Doc | null>(null);
   // Changing this number reloads the list after an upload or delete.
   const [version, setVersion] = useState(0);
   const reload = useCallback(() => setVersion((v) => v + 1), []);
@@ -162,6 +164,12 @@ export function Documents() {
                 {doc.pageCount ? ` · ${doc.pageCount} pages` : ''} · {new Date(doc.createdAt).toLocaleString()}
               </p>
             </div>
+            <button
+              onClick={() => setAsking(doc)}
+              className="rounded-lg bg-indigo-600 px-3 py-1 text-sm text-white"
+            >
+              Ask
+            </button>
             <button onClick={() => openPreview(doc)} className={buttonClass}>
               Preview
             </button>
@@ -185,6 +193,8 @@ export function Documents() {
           </button>
         </nav>
       )}
+
+      {asking && <AskPanel document={asking} onClose={() => setAsking(null)} />}
 
       {preview && (
         <div role="dialog" aria-modal="true" className="fixed inset-0 flex items-center justify-center bg-black/40 p-4">
