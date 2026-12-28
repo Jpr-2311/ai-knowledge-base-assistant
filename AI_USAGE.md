@@ -14,4 +14,6 @@
 
 ## Where the AI was wrong
 
+- The first version of the chat panel crashed on open: a React effect returned the value of `scrollIntoView()`, which React treated as a cleanup function. A browser test caught it, and adding braces to the effect fixed it.
+
 ## How I verified correctness
