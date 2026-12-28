@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { app } from '../src/app.js';
+import { Chunk } from '../src/models/Chunk.js';
 import { DocumentModel } from '../src/models/Document.js';
 import { getFileType, readDocument } from '../src/services/extractText.js';
 import { signToken } from '../src/utils/token.js';
@@ -75,6 +76,14 @@ describe('POST /documents', () => {
 });
 
 describe('DELETE /documents/:id', () => {
+  it('also removes the search chunks', async () => {
+    vi.spyOn(DocumentModel, 'findOneAndDelete').mockResolvedValue({} as never);
+    const chunks = vi.spyOn(Chunk, 'deleteMany').mockResolvedValue({} as never);
+    const res = await request(app).delete('/documents/507f1f77bcf86cd799439099').set('Authorization', auth);
+    expect(res.status).toBe(204);
+    expect(chunks).toHaveBeenCalledWith({ document: '507f1f77bcf86cd799439099' });
+  });
+
   it("cannot delete another user's document", async () => {
     const remove = vi.spyOn(DocumentModel, 'findOneAndDelete').mockResolvedValue(null as never);
     const res = await request(app).delete('/documents/507f1f77bcf86cd799439099').set('Authorization', auth);

@@ -3,6 +3,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
+import { askRouter } from './routes/ask.js';
 import { authRouter } from './routes/auth.js';
 import { documentRouter } from './routes/documents.js';
 
@@ -17,6 +18,7 @@ app.get('/health', (_req, res) => {
 });
 app.use(authRouter);
 app.use(documentRouter);
+app.use(askRouter);
 
 // These two must stay last.
 app.use(notFound);

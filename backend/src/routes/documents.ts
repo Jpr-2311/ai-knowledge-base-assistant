@@ -3,6 +3,7 @@ import { isValidObjectId } from 'mongoose';
 import multer from 'multer';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
+import { Chunk } from '../models/Chunk.js';
 import { DocumentModel, FILE_TYPES } from '../models/Document.js';
 import { getFileType, readDocument } from '../services/extractText.js';
 import { AppError } from '../utils/AppError.js';
@@ -80,5 +81,7 @@ documentRouter.delete('/documents/:id', async (req, res) => {
   const { id } = req.params;
   const deleted = isValidObjectId(id) && (await DocumentModel.findOneAndDelete({ _id: id, owner: req.userId }));
   if (!deleted) throw notFound();
+  // The search index is useless without its document. Chat history is kept.
+  await Chunk.deleteMany({ document: id });
   res.status(204).end();
 });

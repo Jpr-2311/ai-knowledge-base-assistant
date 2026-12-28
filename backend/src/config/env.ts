@@ -9,6 +9,9 @@ const schema = z.object({
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_EXPIRES_IN: z.string().default('1d'),
   CLIENT_URL: z.string().default('http://localhost:5173'),
+  GEMINI_API_KEY: z.string('GEMINI_API_KEY is required').min(1, 'GEMINI_API_KEY is required'),
+  GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
+  EMBEDDING_MODEL: z.string().default('gemini-embedding-2'),
 });
 
 const result = schema.safeParse(process.env);
