@@ -1,6 +1,6 @@
 import { useAuth } from '../auth/AuthContext';
+import { Documents } from '../components/Documents';
 
-// Placeholder until the documents and dashboard screens are built.
 export function HomePage() {
   const { user, logout } = useAuth();
   return (
@@ -11,7 +11,8 @@ export function HomePage() {
           Log out
         </button>
       </header>
-      <p className="mt-6">Signed in as {user?.name} ({user?.email}).</p>
+      <p className="mt-2 text-sm text-slate-600">Signed in as {user?.name}</p>
+      <Documents />
     </main>
   );
 }
