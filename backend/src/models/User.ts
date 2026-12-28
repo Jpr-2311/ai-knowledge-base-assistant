@@ -1,0 +1,14 @@
+import { model, Schema, type InferSchemaType } from 'mongoose';
+
+const userSchema = new Schema(
+  {
+    name: { type: String, required: true, trim: true },
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    // select: false keeps the hash out of query results unless we ask for it.
+    passwordHash: { type: String, required: true, select: false },
+  },
+  { timestamps: true },
+);
+
+export type UserDoc = InferSchemaType<typeof userSchema>;
+export const User = model('User', userSchema);

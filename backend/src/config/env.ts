@@ -1,0 +1,21 @@
+import 'dotenv/config';
+import { z } from 'zod';
+
+// Validate settings once at startup, so a missing value fails immediately
+// with a clear message instead of failing later during a request.
+const schema = z.object({
+  PORT: z.coerce.number().default(5000),
+  MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
+  JWT_EXPIRES_IN: z.string().default('1d'),
+  CLIENT_URL: z.string().default('http://localhost:5173'),
+});
+
+const result = schema.safeParse(process.env);
+if (!result.success) {
+  console.error('Invalid environment variables:');
+  for (const issue of result.error.issues) console.error(`- ${issue.path.join('.')}: ${issue.message}`);
+  process.exit(1);
+}
+
+export const env = result.data;

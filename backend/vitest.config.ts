@@ -1,0 +1,10 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    env: {
+      MONGODB_URI: 'mongodb://unused-in-tests',
+      JWT_SECRET: 'test-only-secret-that-is-long-enough-123456',
+    },
+  },
+});
