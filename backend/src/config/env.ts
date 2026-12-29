@@ -8,7 +8,13 @@ const schema = z.object({
   MONGODB_URI: z.string().min(1, 'MONGODB_URI is required'),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_EXPIRES_IN: z.string().default('1d'),
-  CLIENT_URL: z.string().default('http://localhost:5173'),
+  // The browser sends the origin without a trailing slash, so remove one if pasted in.
+  CLIENT_URL: z
+    .string()
+    .default('http://localhost:5173')
+    .transform((url) => url.replace(/\/+$/, '')),
+  // Number of reverse proxies in front of the API (1 on Render).
+  TRUST_PROXY: z.coerce.number().int().min(0).default(0),
   GEMINI_API_KEY: z.string('GEMINI_API_KEY is required').min(1, 'GEMINI_API_KEY is required'),
   GEMINI_MODEL: z.string().default('gemini-3.5-flash-lite'),
   EMBEDDING_MODEL: z.string().default('gemini-embedding-2'),
