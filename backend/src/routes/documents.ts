@@ -7,6 +7,7 @@ import { Chunk } from '../models/Chunk.js';
 import { DocumentModel, FILE_TYPES } from '../models/Document.js';
 import { getFileType, readDocument } from '../services/extractText.js';
 import { AppError } from '../utils/AppError.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 export const MAX_FILE_MB = 5;
 
@@ -23,9 +24,6 @@ const listSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
-
-// Stops user input from being treated as a regular expression.
-const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 const notFound = () => new AppError(404, 'Document not found', 'NOT_FOUND');
 

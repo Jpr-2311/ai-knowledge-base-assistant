@@ -8,6 +8,7 @@ import { DocumentModel } from '../models/Document.js';
 import { generateAnswer } from '../services/gemini.js';
 import { findRelevantChunks } from '../services/retrieval.js';
 import { AppError } from '../utils/AppError.js';
+import { escapeRegex } from '../utils/escapeRegex.js';
 
 const objectId = z.string().refine((value) => isValidObjectId(value), 'Invalid document id');
 
@@ -22,6 +23,8 @@ const askSchema = z.object({
 
 const historySchema = z.object({
   documentId: objectId.optional(),
+  search: z.string().trim().max(100).optional(),
+  days: z.coerce.number().int().min(1).max(365).optional(), // only the last N days
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(10),
 });
@@ -66,8 +69,14 @@ askRouter.post('/ask', requireAuth, askLimiter, async (req, res) => {
 });
 
 askRouter.get('/history', requireAuth, async (req, res) => {
-  const { documentId, page, limit } = historySchema.parse(req.query);
-  const filter = { user: req.userId, ...(documentId && { document: documentId }) };
+  const { documentId, search, days, page, limit } = historySchema.parse(req.query);
+  const pattern = search && { $regex: escapeRegex(search), $options: 'i' };
+  const filter = {
+    user: req.userId,
+    ...(documentId && { document: documentId }),
+    ...(pattern && { $or: [{ question: pattern }, { answer: pattern }, { documentName: pattern }] }),
+    ...(days && { createdAt: { $gte: new Date(Date.now() - days * 24 * 60 * 60 * 1000) } }),
+  };
   const [conversations, total] = await Promise.all([
     Conversation.find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit),
     Conversation.countDocuments(filter),
