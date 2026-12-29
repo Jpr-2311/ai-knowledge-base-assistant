@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 import { api } from '../api/client';
+import { formatSize } from '../utils/format';
 import { AskPanel } from './AskPanel';
 
 type Doc = {
@@ -14,9 +15,6 @@ type DocList = { documents: Doc[]; total: number; page: number; pages: number };
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const buttonClass = 'rounded-lg border border-slate-300 px-3 py-1 text-sm disabled:opacity-50';
-
-const formatSize = (bytes: number) =>
-  bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 export function Documents() {
   const [list, setList] = useState<DocList | null>(null);
