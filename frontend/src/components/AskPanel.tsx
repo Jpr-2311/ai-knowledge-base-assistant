@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Markdown from 'react-markdown';
 import { useConversation } from '../hooks/useConversation';
+import { Thinking } from './Thinking';
 
 /** Chat about one document. */
 export function AskPanel({ document, onClose }: { document: { _id: string; name: string }; onClose: () => void }) {
@@ -49,7 +50,7 @@ export function AskPanel({ document, onClose }: { document: { _id: string; name:
               </div>
             </article>
           ))}
-          {asking && <p className="text-sm text-gray-600">Thinking… the first question takes a little longer.</p>}
+          {asking && <Thinking />}
           <div ref={end} />
         </div>
 

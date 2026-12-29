@@ -3,6 +3,7 @@ import Markdown from 'react-markdown';
 import { api } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
 import { useConversation } from '../hooks/useConversation';
+import { Thinking } from './Thinking';
 
 type Doc = { _id: string; name: string };
 
@@ -142,7 +143,7 @@ function Chat({ documentId }: { documentId: string }) {
             </div>
           </article>
         ))}
-        {asking && <p className="text-gray-600">Thinking…</p>}
+        {asking && <Thinking />}
         <div ref={end} />
       </div>
 
