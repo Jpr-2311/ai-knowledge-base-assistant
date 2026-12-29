@@ -35,6 +35,14 @@ Claude did most of the implementation. I gave the requirements and direction, ra
 - Added server uptime (in seconds) to the `/health` endpoint.
 - Changed the question box hint text.
 
+
+- Created the MongoDB Atlas cluster and database user, and managed the IP Access List.
+- Created the Gemini API key and configured the environment variables.
+- Fixed the database connection string after changing the password.
+- Removed an old `GEMINI_API_KEY` from my system that was overriding `.env`.
+- Deployed the API and the web app on Render and configured them.
+- Gave UI feedback that led to the final design.
+
 ## Where the AI was wrong
 
 - The chat panel crashed on open: a React effect returned the value of `scrollIntoView()`, which React treated as a cleanup function. A browser test caught it, and adding braces fixed it.
