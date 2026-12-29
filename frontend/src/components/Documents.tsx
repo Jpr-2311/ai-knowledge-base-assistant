@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type ChangeEvent } from 'react';
 import { api } from '../api/client';
-import { formatSize } from '../utils/format';
+import { formatDate, formatSize } from '../utils/format';
 import { AskPanel } from './AskPanel';
 
 type Doc = {
@@ -164,7 +164,7 @@ export function Documents() {
               <p className="truncate font-medium">{doc.name}</p>
               <p className="text-sm text-gray-600">
                 {doc.type.toUpperCase()} · {formatSize(doc.size)}
-                {doc.pageCount ? ` · ${doc.pageCount} pages` : ''} · {new Date(doc.createdAt).toLocaleString()}
+                {doc.pageCount ? ` · ${doc.pageCount} pages` : ''} · {formatDate(doc.createdAt)}
               </p>
             </div>
             <button

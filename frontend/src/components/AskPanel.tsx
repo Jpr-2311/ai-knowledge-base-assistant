@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import Markdown from 'react-markdown';
 import { useConversation } from '../hooks/useConversation';
+import { formatDate } from '../utils/format';
 import { Thinking } from './Thinking';
 
 /** Chat about one document. */
@@ -46,7 +47,7 @@ export function AskPanel({ document, onClose }: { document: { _id: string; name:
                     <p className="mt-1 whitespace-pre-wrap">{source.text}</p>
                   </details>
                 ))}
-                <p className="mt-1 text-xs text-gray-600">{new Date(item.createdAt).toLocaleString()}</p>
+                <p className="mt-1 text-xs text-gray-600">{formatDate(item.createdAt)}</p>
               </div>
             </article>
           ))}
