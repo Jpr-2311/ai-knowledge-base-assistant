@@ -22,6 +22,8 @@ export function Documents() {
   const [type, setType] = useState('');
   const [page, setPage] = useState(1);
   const [error, setError] = useState('');
+  // Kept apart from action errors, so a successful reload clears only this one.
+  const [loadError, setLoadError] = useState('');
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState<{ name: string; text: string } | null>(null);
@@ -39,11 +41,12 @@ export function Documents() {
       api<DocList>(`/documents?${params}`)
         .then((data) => {
           if (cancelled) return;
+          setLoadError('');
           // Deleting the last item on a page leaves it empty, so step back.
           if (data.page > data.pages) setPage(data.pages);
           else setList(data);
         })
-        .catch((err: Error) => !cancelled && setError(err.message))
+        .catch((err: Error) => !cancelled && setLoadError(err.message))
         .finally(() => !cancelled && setLoading(false));
     }, 300);
     return () => {
@@ -112,9 +115,9 @@ export function Documents() {
         />
       </label>
 
-      {error && (
+      {(error || loadError) && (
         <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
-          {error}
+          {error || loadError}
         </p>
       )}
 
@@ -123,6 +126,7 @@ export function Documents() {
           type="search"
           aria-label="Search documents"
           placeholder="Search by name"
+          maxLength={100}
           value={search}
           onChange={(e) => {
             setSearch(e.target.value);

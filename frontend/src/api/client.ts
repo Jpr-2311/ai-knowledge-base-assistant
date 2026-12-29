@@ -40,7 +40,8 @@ export async function api<T>(path: string, body?: unknown, method = body ? 'POST
   if (!response.ok) {
     const code: string = data?.error?.code ?? 'UNKNOWN';
     // The login is no longer valid: tell the app to sign the user out.
-    if (code === 'TOKEN_EXPIRED' || code === 'INVALID_TOKEN') {
+    // NO_TOKEN happens when the user has logged out in another tab.
+    if (code === 'TOKEN_EXPIRED' || code === 'INVALID_TOKEN' || code === 'NO_TOKEN') {
       window.dispatchEvent(new CustomEvent('auth:logout', { detail: data.error.message }));
     }
     throw new ApiError(data?.error?.message ?? 'Request failed', code);

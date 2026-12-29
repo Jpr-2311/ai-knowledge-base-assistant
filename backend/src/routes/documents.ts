@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, type RequestHandler } from 'express';
 import { isValidObjectId } from 'mongoose';
 import multer from 'multer';
 import { z } from 'zod';
@@ -17,6 +17,14 @@ const upload = multer({
   limits: { fileSize: MAX_FILE_MB * 1024 * 1024, files: 1 },
   defParamCharset: 'utf8', // keeps non-English file names intact
 });
+
+// A damaged or cut-off upload is a bad request, not a server error.
+const receiveFile: RequestHandler = (req, res, next) => {
+  upload.single('file')(req, res, (error?: unknown) => {
+    if (!error || error instanceof multer.MulterError) return next(error);
+    next(new AppError(400, 'The upload was incomplete or damaged. Please try again', 'UPLOAD_ERROR'));
+  });
+};
 
 const listSchema = z.object({
   search: z.string().trim().max(100).optional(),
@@ -45,7 +53,7 @@ documentRouter.get('/documents', async (req, res) => {
   res.json({ documents, total, page, pages: Math.max(1, Math.ceil(total / limit)) });
 });
 
-documentRouter.post('/documents', upload.single('file'), async (req, res) => {
+documentRouter.post('/documents', receiveFile, async (req, res) => {
   const file = req.file;
   if (!file) throw new AppError(400, 'Choose a file to upload', 'NO_FILE');
 

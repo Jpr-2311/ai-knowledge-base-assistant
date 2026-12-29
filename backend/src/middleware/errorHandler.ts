@@ -16,6 +16,11 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof AppError) return void send(error.status, error.code, error.message);
   if (error instanceof ZodError) return void send(400, 'VALIDATION_ERROR', error.issues[0].message);
   if (error?.type === 'entity.parse.failed') return void send(400, 'BAD_JSON', 'Request body is not valid JSON');
+  if (error?.type === 'entity.too.large') return void send(413, 'PAYLOAD_TOO_LARGE', 'The request is too large');
+  // Other body parser problems (such as an unknown charset) are the caller's mistake, not a server fault.
+  if (error?.type && error.status >= 400 && error.status < 500) {
+    return void send(error.status, 'BAD_REQUEST', 'The request could not be read');
+  }
   if (error instanceof multer.MulterError) {
     return void (error.code === 'LIMIT_FILE_SIZE'
       ? send(413, 'FILE_TOO_LARGE', 'The file is too large. The limit is 5 MB')

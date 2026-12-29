@@ -56,6 +56,7 @@ export function HistoryPage() {
           type="search"
           aria-label="Search conversations"
           placeholder="Search questions and answers"
+          maxLength={100}
           value={filters.search}
           onChange={(e) => update({ search: e.target.value })}
           className={`min-w-0 flex-1 ${fieldClass}`}
