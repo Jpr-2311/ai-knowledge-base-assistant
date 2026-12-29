@@ -68,13 +68,14 @@ export function AskPanel({ document, onClose }: { document: { _id: string; name:
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             aria-label="Your question"
-            placeholder="What is the leave policy?"
+            placeholder="Ask anything about this document"
             className="min-w-0 flex-1 rounded-lg border border-gray-300 px-3 py-2"
           />
           <button disabled={asking} className="rounded-lg bg-black px-4 font-medium text-white disabled:opacity-60">
             Ask
           </button>
         </form>
+        <p className="mt-1 text-right text-xs text-gray-600">{question.length}/500</p>
       </div>
     </div>
   );
