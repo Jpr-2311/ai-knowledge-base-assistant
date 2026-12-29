@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 
 const inputClass =
-  'mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none';
+  'mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 focus:border-black focus:outline-none';
 
 /** One form for both login and signup. */
 export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
@@ -32,7 +32,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 rounded-xl bg-white p-6 shadow">
+      <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 rounded-2xl border border-gray-200 bg-white p-6 shadow-lg">
         <h1 className="text-xl font-semibold">{isSignup ? 'Create an account' : 'Log in'}</h1>
         {notice && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">{notice}</p>}
         {error && (
@@ -61,12 +61,12 @@ export function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             className={inputClass}
           />
         </label>
-        <button disabled={busy} className="w-full rounded-lg bg-indigo-600 py-2 font-medium text-white disabled:opacity-60">
+        <button disabled={busy} className="w-full rounded-lg bg-black py-2 font-medium text-white disabled:opacity-60">
           {busy ? 'Please wait…' : isSignup ? 'Sign up' : 'Log in'}
         </button>
-        <p className="text-center text-sm text-slate-600">
+        <p className="text-center text-sm text-gray-600">
           {isSignup ? 'Already have an account?' : 'New here?'}{' '}
-          <Link className="text-indigo-600 underline" to={isSignup ? '/login' : '/signup'}>
+          <Link className="text-black underline" to={isSignup ? '/login' : '/signup'}>
             {isSignup ? 'Log in' : 'Create an account'}
           </Link>
         </p>

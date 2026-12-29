@@ -3,6 +3,6 @@ import { useAuth } from '../auth/AuthContext';
 
 export function ProtectedRoute() {
   const { user, loading } = useAuth();
-  if (loading) return <p className="p-8 text-center text-slate-500">Loading…</p>;
+  if (loading) return <p className="p-8 text-center text-gray-600">Loading…</p>;
   return user ? <Outlet /> : <Navigate to="/login" replace />;
 }

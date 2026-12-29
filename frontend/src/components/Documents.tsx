@@ -14,7 +14,7 @@ type Doc = {
 type DocList = { documents: Doc[]; total: number; page: number; pages: number };
 
 const MAX_BYTES = 5 * 1024 * 1024;
-const buttonClass = 'rounded-lg border border-slate-300 px-3 py-1 text-sm disabled:opacity-50';
+const buttonClass = 'rounded-lg border border-gray-300 px-3 py-1 text-sm disabled:opacity-50';
 
 export function Documents() {
   const [list, setList] = useState<DocList | null>(null);
@@ -98,16 +98,17 @@ export function Documents() {
   };
 
   return (
-    <section className="mt-6 space-y-4">
-      <label className="block rounded-xl border-2 border-dashed border-slate-300 bg-white p-6 text-center">
+    <section className="space-y-4">
+      <h2 className="text-2xl font-semibold">Documents</h2>
+      <label className="block rounded-lg border-2 border-dashed border-gray-400 bg-white p-6 text-center">
         <span className="font-medium">{uploading ? 'Uploading…' : 'Upload a document'}</span>
-        <span className="block text-sm text-slate-500">PDF, TXT or Markdown, up to 5 MB</span>
+        <span className="block text-sm text-gray-600">PDF, TXT or Markdown, up to 5 MB</span>
         <input
           type="file"
           accept=".pdf,.txt,.md,.markdown"
           onChange={handleUpload}
           disabled={uploading}
-          className="mt-3 text-sm"
+          className="mt-3 text-sm file:mr-3 file:rounded-lg file:border file:border-gray-300 file:bg-white file:px-3 file:py-1"
         />
       </label>
 
@@ -127,7 +128,7 @@ export function Documents() {
             setSearch(e.target.value);
             setPage(1);
           }}
-          className="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2"
+          className="min-w-0 flex-1 rounded-lg border border-gray-300 bg-white px-3 py-2"
         />
         <select
           aria-label="Filter by type"
@@ -136,7 +137,7 @@ export function Documents() {
             setType(e.target.value);
             setPage(1);
           }}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-2"
+          className="rounded-lg border border-gray-300 bg-white px-3 py-2"
         >
           <option value="">All types</option>
           <option value="pdf">PDF</option>
@@ -145,26 +146,26 @@ export function Documents() {
         </select>
       </div>
 
-      {loading && <p className="text-sm text-slate-500">Loading…</p>}
+      {loading && <p className="text-sm text-gray-600">Loading…</p>}
       {!loading && list?.total === 0 && (
-        <p className="rounded-xl bg-white p-6 text-center text-slate-500">
+        <p className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-gray-600">
           {search || type ? 'No documents match your search.' : 'No documents yet. Upload one to get started.'}
         </p>
       )}
 
       <ul className="space-y-2">
         {list?.documents.map((doc) => (
-          <li key={doc._id} className="flex flex-wrap items-center gap-3 rounded-xl bg-white p-4 shadow-sm">
+          <li key={doc._id} className="flex flex-wrap items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium">{doc.name}</p>
-              <p className="text-sm text-slate-500">
+              <p className="text-sm text-gray-600">
                 {doc.type.toUpperCase()} · {formatSize(doc.size)}
                 {doc.pageCount ? ` · ${doc.pageCount} pages` : ''} · {new Date(doc.createdAt).toLocaleString()}
               </p>
             </div>
             <button
               onClick={() => setAsking(doc)}
-              className="rounded-lg bg-indigo-600 px-3 py-1 text-sm text-white"
+              className="rounded-lg bg-black px-3 py-1 text-sm text-white"
             >
               Ask
             </button>
@@ -195,8 +196,8 @@ export function Documents() {
       {asking && <AskPanel document={asking} onClose={() => setAsking(null)} />}
 
       {preview && (
-        <div role="dialog" aria-modal="true" className="fixed inset-0 flex items-center justify-center bg-black/40 p-4">
-          <div className="flex max-h-[80vh] w-full max-w-2xl flex-col rounded-xl bg-white p-4">
+        <div role="dialog" aria-modal="true" className="fixed inset-0 z-20 flex items-center justify-center bg-black/40 p-4">
+          <div className="flex max-h-[80vh] w-full max-w-2xl flex-col rounded-lg bg-white p-4">
             <div className="flex items-center justify-between gap-3">
               <h2 className="truncate font-semibold">{preview.name}</h2>
               <button autoFocus onClick={() => setPreview(null)} className={buttonClass}>
